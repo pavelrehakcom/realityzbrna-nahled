@@ -303,6 +303,23 @@ dialog button{margin-top:8px}
   .hero .wrap{padding-top:212px}
 }
 </style>
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '782489812256441');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=782489812256441&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
 </head>
 <body>
 
@@ -580,7 +597,9 @@ dialog button{margin-top:8px}
     var r=[mark('typ',!typ()),mark('kde',f.kde.value.trim().length<2),mark('jm',f.jm.value.trim().length<2),
            mark('tel',!/^(\+?420)?[1-9]\d{8}$/.test(tel)&&!/^\+\d{9,14}$/.test(tel)),mark('ok',!f.ok.checked)];
     if(r.indexOf(true)>-1){var b=f.querySelector('.bad input');b&&b.focus();return}
-    // BACKEND: v ostré verzi zde odeslat data. Prototyp nic neodesílá (žádný fetch/XHR).
+    // BACKEND: v ostré verzi zde odeslat data.
+    if(!(f.elements.website&&f.elements.website.value)){if(window.fbq)fbq('track','Lead')}
+    // Prototyp nic neodesílá (žádný fetch/XHR).
     var s=document.getElementById('sum');s.innerHTML='';
     [['Nemovitost',typ()],['Kde',f.kde.value.trim()],['Jméno a příjmení',f.jm.value.trim()],['Telefon',f.tel.value.trim()]].forEach(function(x){
       var d=document.createElement('div'),a=document.createElement('span'),b=document.createElement('b');a.textContent=x[0];b.textContent=x[1];d.appendChild(a);d.appendChild(b);s.appendChild(d)});
