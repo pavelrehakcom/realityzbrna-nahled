@@ -367,6 +367,9 @@ src="https://www.facebook.com/tr?id=782489812256441&ev=PageView&noscript=1"
         <h2>Nezávazný odhad ceny</h2>
         <p class="hint">Vyplníte za minutu. Odesláním nic nepodepisujete.</p>
         <form class="lead" id="lead" novalidate>
+        <div style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden" aria-hidden="true">
+          <label>Nevyplňujte <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+        </div>
           <div class="f g" id="g-typ">
             <span class="l" id="typ-l">Co prodáváte</span>
             <div class="seg" role="radiogroup" aria-labelledby="typ-l">
@@ -598,7 +601,7 @@ src="https://www.facebook.com/tr?id=782489812256441&ev=PageView&noscript=1"
            mark('tel',!/^(\+?420)?[1-9]\d{8}$/.test(tel)&&!/^\+\d{9,14}$/.test(tel)),mark('ok',!f.ok.checked)];
     if(r.indexOf(true)>-1){var b=f.querySelector('.bad input');b&&b.focus();return}
     // BACKEND: v ostré verzi zde odeslat data.
-    if(!(f.elements.website&&f.elements.website.value)){if(window.fbq)fbq('track','Lead')}
+    if(!(f.elements.website&&f.elements.website.value)){if(window.sendLead)sendLead(f);if(window.fbq)fbq('track','Lead')}
     // Prototyp nic neodesílá (žádný fetch/XHR).
     var s=document.getElementById('sum');s.innerHTML='';
     [['Nemovitost',typ()],['Kde',f.kde.value.trim()],['Jméno a příjmení',f.jm.value.trim()],['Telefon',f.tel.value.trim()]].forEach(function(x){
@@ -613,6 +616,43 @@ src="https://www.facebook.com/tr?id=782489812256441&ev=PageView&noscript=1"
   mn.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){mn.classList.remove('on');bg.setAttribute('aria-expanded','false')})});
   var m=document.getElementById('mcall'),p=document.getElementById('poptavka'),h=document.querySelector('.hero .txt');
   if('IntersectionObserver' in window){var vis={};var io=new IntersectionObserver(function(en){en.forEach(function(x){vis[x.target===p?'p':'h']=x.isIntersecting});m.classList.toggle('on',!vis.p&&!vis.h)});io.observe(p);io.observe(h)}
+})();
+</script>
+<script>
+(function(){
+  var LEAD_ENDPOINT = 'https://script.google.com/macros/s/AKfycbx9oMljG-kJ7Pcv35ftr5ii21uggz_uF0lpVSTifGOxqMU_ADOp9wKMPFt0abtkq5JzDA/exec';
+  var LEAD_SITE = 'realityzbrna.cz';
+  var KEYS = ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid','gclid'];
+  var STORE = 'lead_tracking';
+  function readTracking(){
+    var saved = {};
+    try { saved = JSON.parse(sessionStorage.getItem(STORE) || '{}') || {}; } catch (e) { saved = {}; }
+    var q = new URLSearchParams(location.search), fresh = {}, any = false;
+    KEYS.forEach(function(k){ if (q.get(k)) { fresh[k] = q.get(k); any = true; } });
+    if (any) {
+      try { sessionStorage.setItem(STORE, JSON.stringify(fresh)); } catch (e) {}
+      return fresh;
+    }
+    return saved;
+  }
+  var tracking = readTracking();
+  window.sendLead = function(form){
+    try {
+      var body = new URLSearchParams();
+      body.set('site', LEAD_SITE);
+      var typ = form.querySelector('input[name="typ"]:checked');
+      body.set('typ', typ ? typ.value : '');
+      ['kde','popis','jm','tel'].forEach(function(n){
+        if (form.elements[n]) body.set(n, String(form.elements[n].value || '').trim());
+      });
+      body.set('ok', form.elements['ok'] && form.elements['ok'].checked ? 'Ano' : 'Ne');
+      body.set('website', form.elements['website'] ? form.elements['website'].value : '');
+      body.set('page', location.href);
+      var t = readTracking();
+      KEYS.forEach(function(k){ var v = t[k] || tracking[k]; if (v) body.set(k, v); });
+      return fetch(LEAD_ENDPOINT, { method: 'POST', mode: 'no-cors', body: body, keepalive: true }).catch(function(){});
+    } catch (e) {}
+  };
 })();
 </script>
 </body>
