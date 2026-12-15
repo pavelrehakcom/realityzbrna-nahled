@@ -2,6 +2,20 @@
 <html lang="cs">
 <head>
 <meta charset="utf-8">
+<script>
+/* Google Consent Mode v2 – výchozí stav (před jakýmkoli měřením) */
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('consent', 'default', {
+  'ad_storage': 'denied',
+  'ad_user_data': 'denied',
+  'ad_personalization': 'denied',
+  'analytics_storage': 'denied',
+  'functionality_storage': 'granted',
+  'security_storage': 'granted',
+  'wait_for_update': 500
+});
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Reality z Brna – prodej bytu nebo domu v Brně a okolí</title>
 <link rel="canonical" href="https://www.realityzbrna.cz/">
@@ -303,23 +317,60 @@ dialog button{margin-top:8px}
   .hero .wrap{padding-top:212px}
 }
 </style>
-<!-- Meta Pixel Code -->
-<script>
-!function(f,b,e,v,n,t,s)
-{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-n.queue=[];t=b.createElement(e);t.async=!0;
-t.src=v;s=b.getElementsByTagName(e)[0];
-s.parentNode.insertBefore(t,s)}(window, document,'script',
-'https://connect.facebook.net/en_US/fbevents.js');
-fbq('init', '782489812256441');
-fbq('track', 'PageView');
-</script>
-<noscript><img height="1" width="1" style="display:none"
-src="https://www.facebook.com/tr?id=782489812256441&ev=PageView&noscript=1"
-/></noscript>
-<!-- End Meta Pixel Code -->
+<style>
+
+/* Cookie lišta */
+.cc[hidden]{display:none!important}
+.cc{position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(--cc-bg);color:var(--cc-fg);font-family:var(--cc-font);font-size:15px;line-height:1.5;box-shadow:0 -6px 30px rgba(0,0,0,.18);border-top:var(--cc-top)}
+.cc__in{max-width:1180px;margin:0 auto;padding:16px 20px calc(16px + env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr auto;gap:14px 28px;align-items:center}
+.cc__h{margin:0 0 4px;font-family:var(--cc-head);font-weight:700;font-size:18px;color:var(--cc-accent)}
+.cc p{margin:0}
+.cc a,.cc-dlg a,.cc-dlg__more a{color:inherit;text-decoration:underline}
+.cc__btns,.cc-dlg__btns{display:flex;flex-wrap:wrap;gap:10px}
+.cc__btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;min-width:150px;padding:10px 20px;font:600 15px/1.2 var(--cc-font);cursor:pointer;border-radius:var(--cc-radius);border:2px solid var(--cc-btn-bd);transition:background .15s,color .15s}
+.cc__btn--main{background:var(--cc-btn-bg);color:var(--cc-btn-fg);border-color:var(--cc-btn-bd)}
+.cc__btn--main:hover{background:var(--cc-btn-bg-h);border-color:var(--cc-btn-bg-h);color:var(--cc-btn-fg)}
+.cc__btn--sec{background:transparent;color:var(--cc-fg);border-color:var(--cc-sec-bd);font-weight:600}
+.cc__btn--sec:hover{background:var(--cc-sec-h-bg);color:var(--cc-sec-h-fg)}
+.cc__btn:focus-visible,.cc-sw:focus-visible,.cc-dlg__x:focus-visible,.cc a:focus-visible,.cc-dlg a:focus-visible{outline:3px solid var(--cc-focus);outline-offset:2px}
+.cc-dlg{border:0;border-top:var(--cc-top);border-radius:var(--cc-dlg-radius);padding:28px 28px 22px;max-width:600px;width:calc(100% - 32px);max-height:calc(100vh - 32px);background:var(--cc-bg);color:var(--cc-fg);font:400 15px/1.5 var(--cc-font)}
+.cc-dlg::backdrop{background:rgba(0,0,0,.55)}
+.cc-dlg h2{margin:0 36px 8px 0;font-family:var(--cc-head);font-size:26px;color:var(--cc-accent);line-height:1.2}
+.cc-dlg h2:focus{outline:none}
+.cc-dlg p{margin:0 0 12px}
+.cc-dlg__x{position:absolute;top:10px;right:12px;width:40px;height:40px;border:0;background:transparent;color:var(--cc-fg);font-size:30px;line-height:1;cursor:pointer;border-radius:50%}
+.cc-cat{border:1px solid var(--cc-line);border-radius:var(--cc-cat-radius);padding:12px 14px;margin:0 0 10px}
+.cc-cat p{margin:4px 0 0;font-size:14px;opacity:.9}
+.cc-cat__top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.cc-cat__name{font-weight:700;font-size:16px;cursor:pointer}
+.cc-cat__always{font-size:13px;font-weight:600;color:var(--cc-accent)}
+.cc-sw{appearance:none;-webkit-appearance:none;width:48px;height:26px;border-radius:13px;background:var(--cc-sw-off);position:relative;cursor:pointer;flex:none;margin:0;border:1px solid var(--cc-line);transition:background .15s}
+.cc-sw::after{content:"";position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .15s}
+.cc-sw:checked{background:var(--cc-sw-on)}
+.cc-sw:checked::after{transform:translateX(22px)}
+.cc-dlg__btns{margin-top:14px}
+.cc-dlg__btns .cc__btn{flex:1 1 150px}
+.cc__btns .cc__btn--main{flex:0 0 auto}
+.cc-dlg__more{margin:14px 0 0!important;font-size:14px}
+#d-cookies{max-width:760px}
+#d-cookies .cc-tbl{overflow-x:auto;margin:0 0 12px}
+#d-cookies table{border-collapse:collapse;width:100%;font-size:14px}
+#d-cookies th,#d-cookies td{border:1px solid #cfcfcf;padding:6px 8px;text-align:left;vertical-align:top}
+#d-cookies th{background:rgba(0,0,0,.05)}
+#d-cookies .cc__btn{min-width:0}
+@media (max-width:860px){
+  .cc__in{grid-template-columns:1fr;gap:12px;padding:14px 16px calc(14px + env(safe-area-inset-bottom))}
+  .cc{font-size:14px}
+  .cc__btns .cc__btn{flex:1 1 calc(50% - 5px);min-width:0}
+  .cc__btns .cc__btn--sec{flex-basis:100%}
+}
+@media (max-width:520px){
+  .cc-dlg{padding:22px 18px 18px}
+  .cc-dlg__btns .cc__btn{flex-basis:100%}
+}
+:root{--cc-bg:#0F2540;--cc-fg:#fff;--cc-font:var(--f);--cc-head:var(--f);--cc-accent:#fff;--cc-top:4px solid #C8102E;--cc-radius:50px;--cc-dlg-radius:5px;--cc-cat-radius:5px;--cc-btn-bg:#C8102E;--cc-btn-fg:#fff;--cc-btn-bd:#C8102E;--cc-btn-bg-h:#A50D26;--cc-sec-bd:#fff;--cc-sec-h-bg:#fff;--cc-sec-h-fg:#0F2540;--cc-focus:#E0A240;--cc-line:#3A4E6B;--cc-sw-off:#5F6F86;--cc-sw-on:#C8102E}
+.cc__btn--main{text-transform:uppercase;letter-spacing:.3px}
+</style>
 </head>
 <body>
 
@@ -577,12 +628,12 @@ src="https://www.facebook.com/tr?id=782489812256441&ev=PageView&noscript=1"
         <p><a href="mailto:info@realityzbrna.cz">info@realityzbrna.cz</a></p>
       </div>
     </div>
-    <div class="bottom">© 2026 Reality z Brna · <a href="#podminky" data-d="d-op">Obchodní podmínky</a> · <a href="#gdpr" data-d="d-gdpr">Ochrana osobních údajů</a> · Bez cookies a měření návštěvnosti.</div>
+    <div class="bottom">© 2026 Reality z Brna · <a href="#podminky" data-d="d-op">Obchodní podmínky</a> · <a href="#gdpr" data-d="d-gdpr">Ochrana osobních údajů</a> · <a href="#cookies" data-d="d-cookies">Zásady cookies</a> · <a href="#nastaveni-cookies" data-cc-open>Nastavení cookies</a></div>
   </div>
 </footer>
 
 <dialog id="d-op"><h2>Obchodní podmínky</h2><p>Provozovatel: M&amp;M reality holding a. s., IČO 27487768.</p><p>Úplné znění obchodních podmínek zveřejní provozovatel před spuštěním služby.</p><form method="dialog"><button class="pill pill-dark">Zavřít</button></form></dialog>
-<dialog id="d-gdpr"><h2>Ochrana osobních údajů</h2><p>Správce: M&amp;M reality holding a. s., IČO 27487768, Krakovská 583/9, 110 00 Praha 1.</p><p>Údaje z formuláře použijeme jen k tomu, abychom se vám ozvali s odhadem. Úplné znění zásad zveřejní provozovatel před spuštěním služby.</p><form method="dialog"><button class="pill pill-dark">Zavřít</button></form></dialog>
+<dialog id="d-gdpr"><h2>Ochrana osobních údajů</h2><p>Správce: M&amp;M reality holding a. s., IČO 27487768, Krakovská 583/9, 110 00 Praha 1.</p><p>Údaje z formuláře použijeme jen k tomu, abychom se vám ozvali s odhadem. Úplné znění zásad zveřejní provozovatel před spuštěním služby.</p><p>Informace o cookies najdete v <a href="#cookies" data-d="d-cookies">Zásadách cookies</a>.</p><form method="dialog"><button class="pill pill-dark">Zavřít</button></form></dialog>
 
 <div class="mcall" id="mcall"><a class="pill pill-dark" href="#poptavka">Poslat poptávku</a></div>
 
@@ -653,6 +704,205 @@ src="https://www.facebook.com/tr?id=782489812256441&ev=PageView&noscript=1"
       return fetch(LEAD_ENDPOINT, { method: 'POST', mode: 'no-cors', body: body, keepalive: true }).catch(function(){});
     } catch (e) {}
   };
+})();
+</script>
+<div class="cc" id="cc" role="region" aria-labelledby="cc-h" aria-describedby="cc-p" hidden>
+  <div class="cc__in">
+    <div class="cc__txt">
+      <p class="cc__h" id="cc-h">Soubory cookies</p>
+      <p id="cc-p">Nezbytné úložiště používáme, aby web fungoval a zapamatoval si vaši volbu. S vaším souhlasem bychom rádi používali také analytické a marketingové cookies (například Meta Pixel), které nám pomáhají měřit návštěvnost a zobrazovat reklamu. Souhlas můžete kdykoli změnit přes odkaz „Nastavení cookies“ v patičce. <a href="#cookies" data-d="d-cookies" data-cc-policy>Zásady cookies</a></p>
+    </div>
+    <div class="cc__btns">
+      <button type="button" class="cc__btn cc__btn--main" id="cc-accept">Přijmout vše</button>
+      <button type="button" class="cc__btn cc__btn--main" id="cc-reject">Odmítnout vše</button>
+      <button type="button" class="cc__btn cc__btn--sec" id="cc-settings">Nastavení</button>
+    </div>
+  </div>
+</div>
+<dialog class="cc-dlg" id="cc-dlg" aria-labelledby="cc-title">
+  <button type="button" class="cc-dlg__x" id="cc-close" aria-label="Zavřít nastavení cookies">×</button>
+  <h2 id="cc-title" tabindex="-1">Nastavení cookies</h2>
+  <p>Vyberte, které kategorie cookies povolíte. Svou volbu můžete kdykoli změnit přes odkaz „Nastavení cookies“ v patičce webu.</p>
+  <div class="cc-cat">
+    <div class="cc-cat__top"><span class="cc-cat__name" id="cc-l-nec">Nezbytné</span><span class="cc-cat__always">Vždy aktivní</span></div>
+    <p>Nutné pro fungování webu a zapamatování vašeho nastavení cookies. Nelze je vypnout.</p>
+  </div>
+  <div class="cc-cat">
+    <div class="cc-cat__top"><label class="cc-cat__name" for="cc-analytics">Analytické</label><input type="checkbox" class="cc-sw" id="cc-analytics"></div>
+    <p>Pomáhají nám anonymně zjistit, jak se web používá, abychom ho mohli zlepšovat. V současnosti žádné analytické nástroje nepoužíváme; volba se uplatní, pokud je později přidáme.</p>
+  </div>
+  <div class="cc-cat">
+    <div class="cc-cat__top"><label class="cc-cat__name" for="cc-marketing">Marketingové</label><input type="checkbox" class="cc-sw" id="cc-marketing"></div>
+    <p>Umožňují měřit účinnost reklamy a zobrazovat relevantnější reklamu (Meta Pixel společnosti Meta Platforms Ireland Ltd.).</p>
+  </div>
+  <div class="cc-dlg__btns">
+    <button type="button" class="cc__btn cc__btn--main" id="cc-accept2">Přijmout vše</button>
+    <button type="button" class="cc__btn cc__btn--main" id="cc-reject2">Odmítnout vše</button>
+    <button type="button" class="cc__btn cc__btn--sec" id="cc-save">Uložit nastavení</button>
+  </div>
+  <p class="cc-dlg__more"><a href="#cookies" data-d="d-cookies" data-cc-policy>Zásady cookies</a> · <a href="#gdpr" data-d="d-gdpr" data-cc-policy>Ochrana osobních údajů</a></p>
+</dialog>
+<dialog id="d-cookies"><h2>Zásady cookies</h2>
+<p>Správce: M&amp;M reality holding a. s., IČO 27487768, Krakovská 583/9, 110 00 Praha 1.</p>
+<p>Cookies jsou malé soubory ukládané do vašeho prohlížeče. Nezbytné cookies a úložiště používáme vždy, analytické a marketingové pouze s vaším souhlasem podle § 89 odst. 3 zákona č. 127/2005 Sb. Souhlas je dobrovolný a můžete ho kdykoli odvolat nebo změnit přes odkaz „Nastavení cookies“ v patičce webu. Odvolání souhlasu nemá vliv na zpracování před jeho odvoláním.</p>
+<div class="cc-tbl"><table>
+<thead><tr><th scope="col">Název</th><th scope="col">Účel</th><th scope="col">Poskytovatel</th><th scope="col">Doba uložení</th><th scope="col">Kategorie</th></tr></thead>
+<tbody>
+<tr><td>cookie_consent (cookie a localStorage)</td><td>Uložení vaší volby nastavení cookies včetně času a verze</td><td>Tento web (vlastní)</td><td>12 měsíců</td><td>Nezbytné</td></tr>
+<tr><td>lead_tracking (sessionStorage)</td><td>Zapamatování parametrů reklamní kampaně (UTM, fbclid, gclid) z adresy, aby se přiložily k poptávce, kterou sami odešlete</td><td>Tento web (vlastní)</td><td>Do zavření karty prohlížeče</td><td>Nezbytné (funkční)</td></tr>
+<tr><td>_fbp</td><td>Rozlišení prohlížeče pro měření a vyhodnocení reklamy (Meta Pixel)</td><td>Meta Platforms Ireland Ltd.</td><td>3 měsíce</td><td>Marketingové</td></tr>
+<tr><td>_fbc</td><td>Uložení identifikátoru kliknutí na reklamu (Meta Pixel)</td><td>Meta Platforms Ireland Ltd.</td><td>3 měsíce</td><td>Marketingové</td></tr>
+</tbody></table></div>
+<p>Web používá Google Consent Mode v2: dokud nedáte souhlas, jsou úložiště pro reklamu a analytiku nastavena jako zamítnutá. Po vaší volbě se nastavení předá službám Google, pokud budou na webu použity. Meta Pixel se načte až po souhlasu s marketingovými cookies.</p>
+<p>Údaje mohou být společností Meta předávány mimo EU/EHP, zejména do USA; Meta se v takovém případě opírá o rozhodnutí o odpovídající ochraně (EU–US Data Privacy Framework) nebo standardní smluvní doložky.</p>
+<p><button type="button" class="cc__btn cc__btn--sec" data-cc-open>Nastavení cookies</button></p>
+<form method="dialog"><button class="pill pill-dark">Zavřít</button></form></dialog>
+<!-- Cookie lišta + Consent Mode v2 + podmíněné načtení Meta Pixelu -->
+<script>
+(function(){
+  var KEY = 'cookie_consent';
+  var VERSION = 1;
+  var MAX_AGE = 365 * 24 * 60 * 60 * 1000; // 12 měsíců
+  var PIXEL_ID = '782489812256441';
+  var state = null;      // {v, ts, analytics, marketing}
+  var pixelLoaded = false;
+  var lastFocus = null;
+
+  function read(){
+    var raw = null;
+    try { raw = localStorage.getItem(KEY); } catch(e) {}
+    if (!raw) {
+      var m = document.cookie.match(/(?:^|; )cookie_consent=([^;]*)/);
+      if (m) { try { raw = decodeURIComponent(m[1]); } catch(e) {} }
+    }
+    if (!raw) return null;
+    try {
+      var o = JSON.parse(raw);
+      if (!o || o.v !== VERSION || typeof o.ts !== 'number') return null;
+      if (Date.now() - o.ts > MAX_AGE || o.ts > Date.now() + 86400000) return null;
+      return { v: VERSION, ts: o.ts, analytics: o.analytics === true, marketing: o.marketing === true };
+    } catch(e) { return null; }
+  }
+  function write(analytics, marketing){
+    state = { v: VERSION, ts: Date.now(), analytics: !!analytics, marketing: !!marketing };
+    var s = JSON.stringify(state);
+    try { localStorage.setItem(KEY, s); } catch(e) {}
+    var secure = location.protocol === 'https:' ? '; Secure' : '';
+    document.cookie = KEY + '=' + encodeURIComponent(s) + '; Max-Age=' + Math.floor(MAX_AGE/1000) + '; Path=/; SameSite=Lax' + secure;
+  }
+
+  function updateConsentMode(c){
+    if (typeof window.gtag !== 'function') return;
+    gtag('consent', 'update', {
+      'analytics_storage': c && c.analytics ? 'granted' : 'denied',
+      'ad_storage': c && c.marketing ? 'granted' : 'denied',
+      'ad_user_data': c && c.marketing ? 'granted' : 'denied',
+      'ad_personalization': c && c.marketing ? 'granted' : 'denied'
+    });
+  }
+
+  function loadPixel(){
+    if (pixelLoaded) {
+      if (window.fbq) { try { fbq('consent', 'grant'); } catch(e) {} }
+      return;
+    }
+    pixelLoaded = true;
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('consent', 'grant');
+    fbq('init', PIXEL_ID);
+    fbq('track', 'PageView');
+  }
+
+  function deleteCookie(name){
+    var h = location.hostname, parts = h.split('.'), domains = ['', h, '.' + h];
+    if (parts.length > 2) { var base = parts.slice(-2).join('.'); domains.push(base, '.' + base); }
+    var exp = 'Thu, 01 Jan 1970 00:00:00 GMT';
+    domains.forEach(function(d){
+      document.cookie = name + '=; expires=' + exp + '; Max-Age=0; Path=/' + (d ? '; Domain=' + d : '');
+    });
+  }
+  function revokeMarketing(){
+    if (window.fbq) { try { fbq('consent', 'revoke'); } catch(e) {} }
+    ['_fbp', '_fbc'].forEach(deleteCookie);
+  }
+
+  function apply(prev){
+    updateConsentMode(state);
+    if (state && state.marketing) loadPixel();
+    else if (prev && prev.marketing) revokeMarketing();
+    else if (!state || !state.marketing) { ['_fbp', '_fbc'].forEach(deleteCookie); }
+  }
+
+  // UI
+  var banner, dlg, settings, cbA, cbM;
+  function $(id){ return document.getElementById(id); }
+  function showBanner(){
+    banner.hidden = false;
+    document.documentElement.classList.add('cc-open');
+  }
+  function hideBanner(){
+    banner.hidden = true;
+    document.documentElement.classList.remove('cc-open');
+  }
+  function openSettings(){
+    var c = state || { analytics: false, marketing: false };
+    cbA.checked = !!c.analytics;   // bez předchozího souhlasu vždy nezaškrtnuto
+    cbM.checked = !!c.marketing;
+    lastFocus = document.activeElement;
+    if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
+    var h = $('cc-title'); if (h) h.focus();
+  }
+  function closeSettings(){
+    if (dlg.open) { if (dlg.close) dlg.close(); else dlg.removeAttribute('open'); }
+  }
+  function decide(analytics, marketing){
+    var prev = state;
+    write(analytics, marketing);
+    apply(prev);
+    closeSettings();
+    hideBanner();
+    if (lastFocus && lastFocus.focus && document.contains(lastFocus)) { try { lastFocus.focus(); } catch(e) {} }
+    lastFocus = null;
+  }
+
+  function init(){
+    banner = $('cc'); dlg = $('cc-dlg'); cbA = $('cc-analytics'); cbM = $('cc-marketing');
+    $('cc-accept').addEventListener('click', function(){ decide(true, true); });
+    $('cc-reject').addEventListener('click', function(){ decide(false, false); });
+    $('cc-settings').addEventListener('click', function(){ openSettings(); });
+    $('cc-save').addEventListener('click', function(){ decide(cbA.checked, cbM.checked); });
+    $('cc-accept2').addEventListener('click', function(){ decide(true, true); });
+    $('cc-reject2').addEventListener('click', function(){ decide(false, false); });
+    $('cc-close').addEventListener('click', function(){ closeSettings(); });
+    dlg.addEventListener('close', function(){ if (lastFocus && lastFocus.focus && document.contains(lastFocus)) { try { lastFocus.focus(); } catch(e) {} } lastFocus = null; });
+    document.querySelectorAll('[data-cc-open]').forEach(function(a){
+      a.addEventListener('click', function(e){ e.preventDefault(); openSettings(); });
+    });
+    // odkaz na zásady cookies uvnitř lišty: otevřít dialog zásad a zavřít nastavení
+    document.querySelectorAll('[data-cc-policy]').forEach(function(a){
+      a.addEventListener('click', function(e){
+        var d = document.getElementById('d-cookies');
+        if (d && d.showModal) { e.preventDefault(); closeSettings(); d.showModal(); }
+      });
+    });
+    window.cookieConsent = {
+      open: openSettings,
+      get: function(){ return state ? JSON.parse(JSON.stringify(state)) : null; }
+    };
+    if (!state) showBanner();
+  }
+
+  // Spuštění co nejdříve: načíst uloženou volbu a nastavit Consent Mode / Pixel
+  state = read();
+  apply(null);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
 </script>
 </body>
