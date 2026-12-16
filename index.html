@@ -710,6 +710,8 @@ dialog button{margin-top:8px}
   var STORE = 'lead_tracking';
   var QUEUE = 'lead_queue_' + LEAD_SITE;
   var TIMEOUT = 20000;
+  var LEAD_PROXY = '/lead.php';
+  var PROXY_TIMEOUT = 10000;
   var RETRY_DELAYS = [1500, 4000]; // 1. pokus + 2 opakovani
   var delivered = {};   // lead_id uspesne ulozenych v teto navsteve
   var inflight = {};    // lead_id, ktere se prave odesilaji
@@ -777,15 +779,15 @@ dialog button{margin-top:8px}
   }
 
   // Jeden pokus. Odpoved Apps Scriptu je citelna (CORS), uspech = JSON {"ok":true}.
-  function postOnce(p){
+  function postTo(url, p, ms, cred){
     var body = new URLSearchParams();
     Object.keys(p).forEach(function(k){ body.set(k, p[k] == null ? '' : String(p[k])); });
     var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
     var timer = null;
     var timeout = new Promise(function(_, rej){
-      timer = setTimeout(function(){ try { ctrl && ctrl.abort(); } catch (e) {} rej(new Error('timeout')); }, TIMEOUT);
+      timer = setTimeout(function(){ try { ctrl && ctrl.abort(); } catch (e) {} rej(new Error('timeout')); }, ms);
     });
-    var req = fetch(LEAD_ENDPOINT, { method: 'POST', body: body, redirect: 'follow', credentials: 'omit', signal: ctrl ? ctrl.signal : undefined })
+    var req = fetch(url, { method: 'POST', body: body, redirect: 'follow', credentials: cred, signal: ctrl ? ctrl.signal : undefined })
       .then(function(res){ return res.text(); })
       .then(function(txt){
         var j = null;
@@ -794,6 +796,14 @@ dialog button{margin-top:8px}
         throw new Error('not ok');
       });
     return Promise.race([req, timeout]).then(function(v){ clearTimeout(timer); return v; }, function(e){ clearTimeout(timer); throw e; });
+  }
+
+  // 1) vlastni server (stejny origin, zasifrovana zaloha + preposlani do tabulky),
+  // 2) kdyz neni dostupny, primo Google Apps Script jako dosud.
+  function postOnce(p){
+    return postTo(LEAD_PROXY, p, PROXY_TIMEOUT, 'same-origin').catch(function(){
+      return postTo(LEAD_ENDPOINT, p, TIMEOUT, 'omit');
+    });
   }
 
   // Pokus + opakovani s prodlevou. Vraci Promise<boolean>.
@@ -869,6 +879,13 @@ dialog button{margin-top:8px}
   if (document.readyState === 'complete') setTimeout(flushQueue, 1500);
   else window.addEventListener('load', function(){ setTimeout(flushQueue, 1500); });
   window.addEventListener('online', flushQueue);
+  // Jednou za navstevu "tiknout" serveru, aby doposlal pripadne neodeslane zalohy do tabulky
+  function tick(){
+    try { if (sessionStorage.getItem('lead_tick')) return; sessionStorage.setItem('lead_tick', '1'); } catch (e) {}
+    try { fetch(LEAD_PROXY + '?tick=1', { credentials: 'same-origin', cache: 'no-store' }).catch(function(){}); } catch (e) {}
+  }
+  if (document.readyState === 'complete') setTimeout(tick, 4000);
+  else window.addEventListener('load', function(){ setTimeout(tick, 4000); });
 })();
 </script>
 <div class="cc" id="cc" role="region" aria-labelledby="cc-h" aria-describedby="cc-p" hidden>
