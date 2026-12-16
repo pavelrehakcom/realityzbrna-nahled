@@ -420,7 +420,7 @@ dialog button{margin-top:8px}
         <p class="hint">Vyplníte za minutu. Odesláním nic nepodepisujete.</p>
         <form class="lead" id="lead" novalidate>
         <div style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden" aria-hidden="true">
-          <label>Nevyplňujte <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+          <label>Nevyplňujte <input type="text" name="hp_check" tabindex="-1" autocomplete="off" aria-hidden="true"></label>
         </div>
           <div class="f g" id="g-typ">
             <span class="l" id="typ-l">Co prodáváte</span>
@@ -454,6 +454,7 @@ dialog button{margin-top:8px}
             <label class="cons"><input type="checkbox" id="ok" name="ok"><span>Beru na vědomí <a href="#gdpr" data-d="d-gdpr">zpracování osobních údajů</a> za účelem vyřízení poptávky – více v Zásadách ochrany osobních údajů.</span></label>
             <div class="e" style="margin:-10px 0 14px">Potvrďte prosím, že berete na vědomí zpracování osobních údajů.</div>
           </div>
+          <p class="lead-err" id="lead-err" role="alert" tabindex="-1" hidden style="margin:12px 0 0;font-weight:700;color:#b3261e">Poptávku se teď nepodařilo odeslat. Zkuste to prosím za chvíli znovu – vaše údaje zůstaly vyplněné.</p>
           <button class="pill pill-dark send" type="submit"><span>Chci nezávazný odhad</span><svg viewBox="0 0 22 14" aria-hidden="true"><path d="M0 7h19M13 1l6 6-6 6" stroke="currentColor" stroke-width="2.2" fill="none"/></svg></button>
           <p class="after">Ozveme se v pracovní době, Po–Pá 8–18.</p>
         </form>
@@ -661,13 +662,35 @@ dialog button{margin-top:8px}
     var r=[mark('typ',!typ()),mark('kde',f.kde.value.trim().length<2),mark('jm',f.jm.value.trim().length<2),
            mark('tel',!/^(\+?420)?[1-9]\d{8}$/.test(tel)&&!/^\+\d{9,14}$/.test(tel)),mark('ok',!f.ok.checked)];
     if(r.indexOf(true)>-1){var b=f.querySelector('.bad input');b&&b.focus();return}
-    // BACKEND: v ostré verzi zde odeslat data.
-    if(!(f.elements.website&&f.elements.website.value)){if(window.sendLead)sendLead(f);if(window.fbq)fbq('track','Lead')}
-    // Prototyp nic neodesílá (žádný fetch/XHR).
-    var s=document.getElementById('sum');s.innerHTML='';
+    function ROWS(){
+      var s=document.getElementById('sum');s.innerHTML='';
     [['Nemovitost',typ()],['Kde',f.kde.value.trim()],['Jméno a příjmení',f.jm.value.trim()],['Telefon',f.tel.value.trim()]].forEach(function(x){
       var d=document.createElement('div'),a=document.createElement('span'),b=document.createElement('b');a.textContent=x[0];b.textContent=x[1];d.appendChild(a);d.appendChild(b);s.appendChild(d)});
-    document.getElementById('formwrap').hidden=true;var t=document.getElementById('thx');t.hidden=false;t.focus();
+    }
+    // Odeslani do Google tabulky; podekovani a Meta Lead az po potvrzenem ulozeni.
+    function showThanks(){
+      ROWS();
+      document.getElementById('formwrap').hidden=true;var t=document.getElementById('thx');t.hidden=false;t.focus();
+    }
+    var hp=f.elements.hp_check;
+    if(hp&&hp.value){showThanks();return} // bot: tvarit se OK, nic neodesilat
+    if(f.getAttribute('data-sending')==='1')return;
+    var btn=f.querySelector('button[type=submit]'),err=document.getElementById('lead-err');
+    var btnHtml=btn?btn.innerHTML:'';
+    f.setAttribute('data-sending','1');
+    if(btn){btn.disabled=true;btn.setAttribute('aria-busy','true');btn.textContent='Odesílám…'}
+    if(err)err.hidden=true;
+    function done(){f.removeAttribute('data-sending');if(btn){btn.disabled=false;btn.removeAttribute('aria-busy');btn.innerHTML=btnHtml}}
+    var pr=window.sendLead?window.sendLead(f):Promise.resolve({ok:false,bot:false});
+    Promise.resolve(pr).then(function(res){
+      done();
+      if(res&&res.ok){
+        if(!res.bot&&window.fbq){try{fbq('track','Lead')}catch(e){}}
+        showThanks();
+      }else if(err){
+        err.hidden=false;try{err.focus()}catch(e){}
+      }
+    },function(){done();if(err){err.hidden=false;try{err.focus()}catch(e){}}});
   });
   document.getElementById('edit').addEventListener('click',function(){document.getElementById('thx').hidden=true;document.getElementById('formwrap').hidden=false;f.kde.focus()});
   document.querySelectorAll('[data-d]').forEach(function(a){a.addEventListener('click',function(e){var d=document.getElementById(a.dataset.d);if(d&&d.showModal){e.preventDefault();d.showModal()}})});
@@ -685,6 +708,13 @@ dialog button{margin-top:8px}
   var LEAD_SITE = 'realityzbrna.cz';
   var KEYS = ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid','gclid'];
   var STORE = 'lead_tracking';
+  var QUEUE = 'lead_queue_' + LEAD_SITE;
+  var TIMEOUT = 20000;
+  var RETRY_DELAYS = [1500, 4000]; // 1. pokus + 2 opakovani
+  var delivered = {};   // lead_id uspesne ulozenych v teto navsteve
+  var inflight = {};    // lead_id, ktere se prave odesilaji
+  var seq = 0;
+
   function readTracking(){
     var saved = {};
     try { saved = JSON.parse(sessionStorage.getItem(STORE) || '{}') || {}; } catch (e) { saved = {}; }
@@ -697,23 +727,148 @@ dialog button{margin-top:8px}
     return saved;
   }
   var tracking = readTracking();
-  window.sendLead = function(form){
-    try {
-      var body = new URLSearchParams();
-      body.set('site', LEAD_SITE);
-      var typ = form.querySelector('input[name="typ"]:checked');
-      body.set('typ', typ ? typ.value : '');
-      ['kde','popis','jm','tel'].forEach(function(n){
-        if (form.elements[n]) body.set(n, String(form.elements[n].value || '').trim());
+
+  function newId(){
+    seq++;
+    return Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10) + '-' + seq;
+  }
+  function sleep(ms){ return new Promise(function(r){ setTimeout(r, ms); }); }
+
+  // Fronta neulozenych poptavek v localStorage (prezije zavreni stranky)
+  function readQueue(){
+    try { var q = JSON.parse(localStorage.getItem(QUEUE) || '[]'); return Array.isArray(q) ? q : []; } catch (e) { return []; }
+  }
+  function writeQueue(q){
+    try { if (q.length) localStorage.setItem(QUEUE, JSON.stringify(q)); else localStorage.removeItem(QUEUE); } catch (e) {}
+  }
+  function enqueue(p){
+    var q = readQueue().filter(function(x){ return x && x.lead_id !== p.lead_id; });
+    q.push(p);
+    if (q.length > 20) q = q.slice(q.length - 20);
+    writeQueue(q);
+  }
+  function dequeue(id){
+    writeQueue(readQueue().filter(function(x){ return !x || x.lead_id !== id; }));
+  }
+
+  function honeypotValue(form){
+    var hp = form.elements['hp_check'];
+    return hp ? String(hp.value || '') : '';
+  }
+
+  function buildPayload(form){
+    var p = {};
+    p.lead_id = newId();
+    p.site = LEAD_SITE;
+    var typ = form.querySelector('input[name="typ"]:checked');
+    p.typ = typ ? typ.value : '';
+    ['kde','popis','jm','tel'].forEach(function(n){
+      if (form.elements[n]) p[n] = String(form.elements[n].value || '').trim();
+    });
+    p.ok = form.elements['ok'] && form.elements['ok'].checked ? 'Ano' : 'Ne';
+    // honeypot: nove pole hp_check; "website" posilame se stejnou hodnotou kvuli stavajicimu nasazenemu skriptu
+    var hv = honeypotValue(form);
+    p.hp_check = hv;
+    p.website = hv;
+    p.page = location.href;
+    var t = readTracking();
+    KEYS.forEach(function(k){ var v = t[k] || tracking[k]; if (v) p[k] = v; });
+    return p;
+  }
+
+  // Jeden pokus. Odpoved Apps Scriptu je citelna (CORS), uspech = JSON {"ok":true}.
+  function postOnce(p){
+    var body = new URLSearchParams();
+    Object.keys(p).forEach(function(k){ body.set(k, p[k] == null ? '' : String(p[k])); });
+    var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+    var timer = null;
+    var timeout = new Promise(function(_, rej){
+      timer = setTimeout(function(){ try { ctrl && ctrl.abort(); } catch (e) {} rej(new Error('timeout')); }, TIMEOUT);
+    });
+    var req = fetch(LEAD_ENDPOINT, { method: 'POST', body: body, redirect: 'follow', credentials: 'omit', signal: ctrl ? ctrl.signal : undefined })
+      .then(function(res){ return res.text(); })
+      .then(function(txt){
+        var j = null;
+        try { j = JSON.parse(txt); } catch (e) { j = null; }
+        if (j && j.ok === true) return true;
+        throw new Error('not ok');
       });
-      body.set('ok', form.elements['ok'] && form.elements['ok'].checked ? 'Ano' : 'Ne');
-      body.set('website', form.elements['website'] ? form.elements['website'].value : '');
-      body.set('page', location.href);
-      var t = readTracking();
-      KEYS.forEach(function(k){ var v = t[k] || tracking[k]; if (v) body.set(k, v); });
-      return fetch(LEAD_ENDPOINT, { method: 'POST', mode: 'no-cors', body: body, keepalive: true }).catch(function(){});
-    } catch (e) {}
+    return Promise.race([req, timeout]).then(function(v){ clearTimeout(timer); return v; }, function(e){ clearTimeout(timer); throw e; });
+  }
+
+  // Pokus + opakovani s prodlevou. Vraci Promise<boolean>.
+  function deliver(p){
+    if (delivered[p.lead_id]) return Promise.resolve(true);
+    if (inflight[p.lead_id]) return inflight[p.lead_id];
+    function attempt(i){
+      return postOnce(p).catch(function(){
+        if (i >= RETRY_DELAYS.length) return false;
+        return sleep(RETRY_DELAYS[i]).then(function(){ return attempt(i + 1); });
+      });
+    }
+    var pr = attempt(0).then(function(ok){
+      delete inflight[p.lead_id];
+      if (ok) { delivered[p.lead_id] = true; dequeue(p.lead_id); }
+      return ok;
+    }, function(){ delete inflight[p.lead_id]; return false; });
+    inflight[p.lead_id] = pr;
+    return pr;
+  }
+
+  // Odesle formular. Vraci Promise<{ok:boolean, bot:boolean}>.
+  // Pri neuspechu ulozi data do fronty, ktera se odesle pri dalsim nacteni stranky.
+  window.sendLead = function(form){
+    var p;
+    try { p = buildPayload(form); } catch (e) { return Promise.resolve({ ok: false, bot: false }); }
+    if (p.hp_check) return Promise.resolve({ ok: true, bot: true });
+    // rucni opakovani po chybe: pouzit stejne lead_id jako polozka ve fronte se stejnym telefonem,
+    // aby se poptavka po pozdejsim uspesnem odeslani z fronty neuložila dvakrat
+    var tel = String(p.tel || '').replace(/\D/g, '');
+    readQueue().forEach(function(x){ if (x && String(x.tel || '').replace(/\D/g, '') === tel) p.lead_id = x.lead_id; });
+    return deliver(p).then(function(ok){
+      if (!ok) enqueue(p);
+      return { ok: ok, bot: false };
+    });
   };
+
+  // Opakovane odeslani fronty pri nacteni stranky a pri navratu pripojeni
+  var flushing = false;
+  var LOCK = QUEUE + '_lock';
+  var TAB = newId();
+  // Zamok v localStorage, aby dve otevrene zalozky neodeslaly stejnou polozku fronty dvakrat
+  function acquireLock(){
+    try {
+      var now = Date.now(), cur = JSON.parse(localStorage.getItem(LOCK) || 'null');
+      if (cur && cur.tab !== TAB && now - cur.ts < 90000) return false;
+      localStorage.setItem(LOCK, JSON.stringify({ tab: TAB, ts: now }));
+      cur = JSON.parse(localStorage.getItem(LOCK) || 'null');
+      return !cur || cur.tab === TAB;
+    } catch (e) { return true; }
+  }
+  function releaseLock(){
+    try { var cur = JSON.parse(localStorage.getItem(LOCK) || 'null'); if (cur && cur.tab === TAB) localStorage.removeItem(LOCK); } catch (e) {}
+  }
+  function flushQueue(){
+    if (flushing) return;
+    var q = readQueue();
+    if (!q.length) return;
+    if (!acquireLock()) return;
+    flushing = true;
+    var chain = Promise.resolve();
+    q.forEach(function(p){
+      if (!p || !p.lead_id) return;
+      chain = chain.then(function(){
+        if (delivered[p.lead_id]) { dequeue(p.lead_id); return; }
+        return deliver(p).then(function(ok){
+          if (ok && window.fbq) { try { fbq('track', 'Lead'); } catch (e) {} }
+        });
+      });
+    });
+    chain.then(function(){ flushing = false; releaseLock(); }, function(){ flushing = false; releaseLock(); });
+  }
+  if (document.readyState === 'complete') setTimeout(flushQueue, 1500);
+  else window.addEventListener('load', function(){ setTimeout(flushQueue, 1500); });
+  window.addEventListener('online', flushQueue);
 })();
 </script>
 <div class="cc" id="cc" role="region" aria-labelledby="cc-h" aria-describedby="cc-p" hidden>
